@@ -1,13 +1,16 @@
 aflags = -f win64
-cflags = -fno-builtin -fno-stack-protector -mno-stack-arg-probe -nostdinc -Wall -Wextra -I include
-lflags = -nostdlib
+cflags = -ffreestanding -fno-stack-protector -fno-pie -fno-pic
+mflags = -mno-stack-arg-probe -mno-red-zone -mgeneral-regs-only
+wflags = -O2 -Wall -Wextra
+iflags = -nostdinc -I include
+lflags = -T ./build/linker.ld -nostdlib --image-base 0x100000
 oflags = -O binary
 ldselect = python ./build/ldselect.py
 asselect = python ./build/asselect.py
 hdinject = python ./build/hdinject.py
 
 rule cc
-  command = x86_64-w64-mingw32-gcc -c $cflags $in -o $out
+  command = x86_64-w64-mingw32-gcc $cflags $mflags $wflags $iflags -c $in -o $out
 
 rule ld
   command = $ldselect $in $lflags -o $out
