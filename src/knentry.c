@@ -15,6 +15,9 @@ typedef struct {
 	MEMORY_DESCRIPTOR* memory_map;
 	QWORD memory_map_size;
 	QWORD descriptor_size;
+	QWORD kernel_physical_address;
+	QWORD kernel_virtual_address;
+	QWORD kernel_page_count;
 } BOOT_INFORMATION;
 
 __attribute__((section(".text.entry")))
